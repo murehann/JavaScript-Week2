@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    
+    <header>
+        <h1>Budget Tracker</h1>
+    </header>
+
+    <aside aria-label="finance tip">
+        <p>Some sort of tip goes here ...</p>
+    </aside>
+
+    <main>
+
+        <section aria-label="budget-summary">
+            <p>Balance: <span id="total-balance">$0</span></p>
+            <button onclick="toggleForm()" id="formToggleButton">Add</button>
+        </section>
+
+        <form>
+            <input placeholder="Title" type="text" id="title" name="title" required>
+
+            <input placeholder="Amount" type="number" id="amount" name="amount" required>
+
+            <textarea placeholder="description" required name="description" id="description"></textarea>
+
+            <div>
+
+                <div>
+                    <input type="radio" id="expense" value="expense" name="transactionType" required>
+                    <label for="expense">Expense</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="income" value="income" name="transactionType">
+                    <label for="income">Income</label>
+                </div>
+            </div>
+
+            <button type="submit" id="formButton">Add Transaction</button>
+        </form>         
+
+        <ul aria-label="transaction cards">
+           <li><p><span>Income</span><span>20$</span></p></li>
+           <li><p><span>Expense</span><span>20$</span></p></li>
+        </ul>
+
+        <section aria-label="transaction-list" class="transaction-list">
+            <label for="search">Search</label>
+            <input name="search" type="text" placeholder="Search" id="search">
+            <ul>
+                <li class="budget-entry">
+                    <p class="entry-summary">
+                        <span>title</span>
+                        <span>amount</span>
+                    </p>
+                    <div class="entry-details">
+                        <p>description</p>
+                        <button>delete</button>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>

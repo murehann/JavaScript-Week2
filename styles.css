@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui;
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background-color: #f5f5f5;
+}
+
+header h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+aside {
+    background-color: #e8f4fd;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+section[aria-label="budget-summary"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 5px 15px;
+    width: auto;
+    color: red;
+    border: none;
+    background-color: blue;
+    border: 1px solid blue;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: white;
+    color: blue;
+}
+
+form {
+    display: none;
+}
+
+.is-open {
+    display: grid;
+    padding: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+    border: 1px solid black;
+}
+
+form button[type="submit"] {
+    grid-column: 1 / -1;
+    cursor: pointer;
+}
+
+form textarea {
+    max-height: 60px;
+    min-height: 60px;
+
+    min-width: 170px;
+    max-width: 170px;
+}
+
+ul[aria-label="transaction cards"] {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+ul[aria-label="transaction cards"] li {
+    flex: 1;
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.transaction-list ul {
+    list-style: none;
+}
+
+.entry-summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.entry-details {
+    display: none;
+    padding: 12px;
+    justify-content: space-between;
+}
+
+.entry-details.is-open {
+    display: flex;
+}
