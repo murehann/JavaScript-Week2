@@ -11,26 +11,19 @@ function toggleForm () {
     }
 }
 
-// form eventlistener on submission
-let form = document.querySelector("form");
-form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData);
-    const errors = validateForm(data);
+//show errors
+function showErrors (errors, element) {
+    let formErrorEl = document.getElementById(element); 
     if (errors.length > 0) {
-        formErrorEl = document.getElementById("formErrorsList");
         let formError = ""
         for (let i = 0; i < errors.length; i++) {
             formError = formError + (errors[i]) + "\n";
         }
         formErrorEl.innerText = formError;
-        return errors;
+    } else {
+        formErrorEl.innerText = "";
     }
-    data.id = crypto.randomUUID();
-    console.log(data);
-    toggleForm();
-})
+}
 
 // validate form 
 function validateForm(data) {
@@ -51,13 +44,97 @@ function validateForm(data) {
     }
 
     if (data.description.length < 3) {
-        errors.push("Description: Length must be at least 3 characters")
+        errors.push("Description: must be at least 3 characters")
     } else if (data.description.length > 200) {
-        errors.push("Description: lenght must be at most 200 characters");
+        errors.push("Description: must be at most 200 characters");
     }
 
     return errors;
 }
 
-const transactions = localStorage.getItem('transactions');
-    console.log(transactions) || [];
+function deleteTransaction(id) {
+    transactions = transactions.filter(transaction => transaction.id !== id);
+    renderTransactions(transactions, "transactions");
+    renderBalances();
+    localStorage.setItem('transactions', JSON.stringify(transactions));
+}
+
+function renderTransactions(transactions, element) {
+    let transactionsEl = document.querySelector("." + element)
+    transactionsEl.innerHTML = ''
+    
+    transactions.forEach(transaction => {
+        const li = document.createElement('li');
+        li.id = transaction.id;
+        li.className = `budget-entry ${transaction.transactionType}`;
+        li.innerHTML = `
+                    <p class="entry-summary">
+                        <span>${transaction.title}</span>
+                        <span>$ ${transaction.amount}</span>
+                    </p>
+                    <div class="entry-details">
+                        <p>${transaction.description}</p>
+                        <button onclick="deleteTransaction('${transaction.id}')">delete</button>
+                    </div>
+        `
+        transactionsEl.appendChild(li);
+    });
+}
+
+function renderBalances () {
+    let totalBalanceEl = document.getElementById("total-balance");
+    let expenseBalanceEl = document.getElementById("expense-balance");
+    let incomeBalanceEl = document.getElementById("income-balance");
+
+    let totalBalance = 0;
+    let incomeBalance = 0;
+    let expenseBalance = 0;
+
+    transactions.forEach((transaction) => {
+
+        let transactionAmount = Number(transaction.amount)
+        if (transaction.transactionType === "income") {
+            totalBalance += transactionAmount;
+            incomeBalance += transactionAmount;
+        } else {
+            totalBalance -= transactionAmount;
+            expenseBalance += transactionAmount;
+        }
+    })
+
+    if (totalBalance < 0) {
+        totalBalanceEl.style.color = "red";
+    } else {
+        totalBalanceEl.style.color = "green";
+    }
+    totalBalanceEl.style.fontWeight = "bold";
+
+    totalBalanceEl.innerText = `$ ${totalBalance}`
+    incomeBalanceEl.innerText = `$ ${incomeBalance}`
+    expenseBalanceEl.innerText = `$ ${expenseBalance}`
+}
+
+let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+renderTransactions(transactions, "transactions");
+renderBalances();
+
+// form eventlistener on submission
+let form = document.querySelector("form");
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+
+    const errors = validateForm(data);
+    showErrors(errors, "formErrorsList");
+    if (errors.length > 0) return;
+    
+    data.id = crypto.randomUUID();
+    transactions.push(data);
+    localStorage.setItem('transactions', JSON.stringify(transactions));
+    renderTransactions(transactions, "transactions");
+    renderBalances();
+    
+    toggleForm();
+})

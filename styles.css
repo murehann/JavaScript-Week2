@@ -52,15 +52,7 @@ button:hover {
 }
 
 form {
-    /* display: none; */
-    position: relative;
-    display: grid;
-    padding: 10px;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 20px;
-    border: 1px solid black;
-
+    display: none;
 }
 
 form p {
@@ -106,8 +98,16 @@ ul[aria-label="transaction cards"] li {
     border-radius: 6px;
 }
 
-.transaction-list ul {
-    list-style: none;
+.transaction-list {
+    border: 1px solid black;
+    padding: 5px;
+}
+
+.transactions {
+    list-style-type: none;
+    border-top: 1px solid black;
+    margin-top: 10px;
+    padding-top: 10px;
 }
 
 .entry-summary {
@@ -117,12 +117,23 @@ ul[aria-label="transaction cards"] li {
     cursor: pointer;
 }
 
-.entry-details {
-    display: none;
-    padding: 12px;
-    justify-content: space-between;
+.budget-entry {
+    margin-bottom: 5px;
+    background-color: white;
 }
 
-.entry-details.is-open {
+.expense {
+    border-right: 5px solid red;
+    border-left: 5px solid red;
+}
+
+.income {
+    border-right: 5px solid green;
+    border-left: 5px solid green;
+}
+
+.entry-details {
     display: flex;
+    padding: 12px;
+    justify-content: space-between;
 }

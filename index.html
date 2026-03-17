@@ -48,24 +48,14 @@
         </form>         
 
         <ul aria-label="transaction cards">
-           <li><p><span>Income</span><span>20$</span></p></li>
-           <li><p><span>Expense</span><span>20$</span></p></li>
+           <li><p><span>Income</span><span id="income-balance">20$</span></p></li>
+           <li><p><span>Expense</span><span id="expense-balance">20$</span></p></li>
         </ul>
 
         <section aria-label="transaction-list" class="transaction-list">
             <label for="search">Search</label>
-            <input name="search" type="text" placeholder="Search" id="search">
-            <ul>
-                <li class="budget-entry">
-                    <p class="entry-summary">
-                        <span>title</span>
-                        <span>amount</span>
-                    </p>
-                    <div class="entry-details">
-                        <p>description</p>
-                        <button>delete</button>
-                    </div>
-                </li>
+            <input name="search" type="text" placeholder="Search By Title" id="search">
+            <ul class="transactions">
             </ul>
         </section>
 
