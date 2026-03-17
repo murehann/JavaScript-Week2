@@ -13,13 +13,16 @@
     </header>
 
     <aside aria-label="finance tip">
-        <p>Some sort of tip goes here ...</p>
+        <blockquote id="quote">
+            <p id="quote-text"></p>
+            <cite id="quote-author"></cite>
+        </blockquote>
     </aside>
 
     <main>
 
         <section aria-label="budget-summary">
-            <p>Balance: <span id="total-balance">$0</span></p>
+            <p>Balance: <span id="total-balance"></span></p>
             <button onclick="toggleForm()" id="formToggleButton">Add</button>
         </section>
 
@@ -48,8 +51,8 @@
         </form>         
 
         <ul aria-label="transaction cards">
-           <li><p><span>Income</span><span id="income-balance">20$</span></p></li>
-           <li><p><span>Expense</span><span id="expense-balance">20$</span></p></li>
+           <li><p><span>Income</span><span id="income-balance"></span></p></li>
+           <li><p><span>Expense</span><span id="expense-balance"></span></p></li>
         </ul>
 
         <section aria-label="transaction-list" class="transaction-list">

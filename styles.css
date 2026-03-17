@@ -137,3 +137,30 @@ ul[aria-label="transaction cards"] li {
     padding: 12px;
     justify-content: space-between;
 }
+
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+#quote {
+    font-weight: bold;
+    color: darkblue;
+}
+
+#quote-text {
+    margin-bottom: 5px;
+}
+
+#quote-author {
+    color: blue;
+    font-weight: bold;
+}
+
+#quote .loading:first-child {
+    color: darkgreen;
+}
+
+#quote .loading:last-child {
+    color: green;
+}

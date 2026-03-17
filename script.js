@@ -11,20 +11,6 @@ function toggleForm () {
     }
 }
 
-//show errors
-function showErrors (errors, element) {
-    let formErrorEl = document.getElementById(element); 
-    if (errors.length > 0) {
-        let formError = ""
-        for (let i = 0; i < errors.length; i++) {
-            formError = formError + (errors[i]) + "\n";
-        }
-        formErrorEl.innerText = formError;
-    } else {
-        formErrorEl.innerText = "";
-    }
-}
-
 // validate form 
 function validateForm(data) {
     const errors = [];
@@ -114,32 +100,15 @@ function renderBalances () {
     expenseBalanceEl.innerText = `$ ${expenseBalance}`
 }
 
-let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
-renderTransactions(transactions, "transactions");
-renderBalances();
-
-// form eventlistener on submission
-let form = document.querySelector("form");
-form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData);
-
-    const errors = validateForm(data);
-    showErrors(errors, "formErrorsList");
-    if (errors.length > 0) return;
-    
-    data.id = crypto.randomUUID();
-    transactions.push(data);
-    localStorage.setItem('transactions', JSON.stringify(transactions));
-    
-    renderTransactions(transactions, "transactions");
-    renderBalances();
-    
-    form.reset();
-    toggleForm();
-})
+//show errors
+function renderErrors (errors, element) {
+    let formErrorEl = document.getElementById(element); 
+    if (errors.length > 0) {
+        formErrorEl.innerText = errors.join('\n');
+    } else {
+        formErrorEl.innerText = "";
+    }
+}
 
 function createDebouncedFunction(func, timeout) {
     let timer;
@@ -155,7 +124,61 @@ function search(e) {
     renderTransactions(filteredTransactions, 'transactions');
 }
 
-const debouncedSearch = createDebouncedFunction(search, 300)
+async function getQuote() {
+    const quoteTextEl = document.getElementById("quote-text");
+    const quoteAuthorEl = document.getElementById('quote-author');
 
+    quoteTextEl.innerText = "Loading...";
+    quoteTextEl.className = "loading";
+
+    quoteAuthorEl.innerText = "Loading...";
+    quoteAuthorEl.className = "loading"
+
+    try {
+        let res = await fetch("https://dummyjson.com/quotes/random");
+        let data = await res.json();
+        
+        quoteTextEl.innerText = data.quote;
+        quoteTextEl.className = "";
+
+        quoteAuthorEl.innerText = data.author;
+        quoteAuthorEl.className = "";
+        
+    } catch {
+        quoteTextEl.innerText = "Failed to load quote.";
+        quoteTextEl.className = "error";
+        quoteAuthorEl.innerText = "";
+    }
+}
+
+let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+renderTransactions(transactions, "transactions");
+renderBalances();
+getQuote();
+
+// form eventlistener on submission
+let form = document.querySelector("form");
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+
+    const errors = validateForm(data);
+    renderErrors(errors, "formErrorsList");
+    if (errors.length > 0) return;
+    
+    data.id = crypto.randomUUID();
+    transactions.push(data);
+    localStorage.setItem('transactions', JSON.stringify(transactions));
+    
+    renderTransactions(transactions, "transactions");
+    renderBalances();
+    
+    form.reset();
+    toggleForm();
+})
+
+const debouncedSearch = createDebouncedFunction(search, 300)
 const searchEl = document.querySelector("#search");
-searchEl.addEventListener('input', debouncedSearch)
+searchEl.addEventListener('input', debouncedSearch);
