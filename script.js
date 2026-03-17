@@ -1,7 +1,7 @@
 function toggleForm () {
-    let form = document.querySelector("form");
-    form.classList.toggle("is-open");
-    let formOpen = form.classList.contains('is-open');
+    let formEl = document.querySelector("form");
+    formEl.classList.toggle("is-open");
+    let formOpen = formEl.classList.contains('is-open');
 
     let formToggleButton = document.getElementById("formToggleButton");
     if (formOpen) {
@@ -157,8 +157,8 @@ renderBalances();
 getQuote();
 
 // form eventlistener on submission
-let form = document.querySelector("form");
-form.addEventListener('submit', function(e) {
+let formEl = document.querySelector("form");
+formEl.addEventListener('submit', function(e) {
     e.preventDefault();
     
     const formData = new FormData(e.target);
@@ -175,7 +175,7 @@ form.addEventListener('submit', function(e) {
     renderTransactions(transactions, "transactions");
     renderBalances();
     
-    form.reset();
+    formEl.reset();
     toggleForm();
 })
 

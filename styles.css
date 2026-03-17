@@ -3,14 +3,16 @@
     padding: 0;
     box-sizing: border-box;
     font-family: system-ui;
-    box-sizing: border-box;
 }
 
 body {
     max-width: 400px;
-    margin: 40px auto;
-    padding: 0 20px;
+    margin: 20px auto;
+    padding: 20px 20px;
     background-color: #f5f5f5;
+    border: 3px solid grey;
+    border-style:ridge;
+    border-radius: 10px;
 }
 
 header h1 {
@@ -98,6 +100,20 @@ ul[aria-label="transaction cards"] li {
     border-radius: 6px;
 }
 
+.transaction-card {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+#expense-balance {
+    color: red;
+}
+
+#income-balance {
+    color: green;
+}
+
 .transaction-list {
     border: 1px solid black;
     padding: 5px;
@@ -114,7 +130,17 @@ ul[aria-label="transaction cards"] li {
     display: flex;
     justify-content: space-between;
     padding: 12px;
-    cursor: pointer;
+    font-weight: bold;
+}
+
+.expense .entry-summary *:last-child {
+    color: red;
+    font-weight: bold;
+}
+
+.income .entry-summary *:last-child {
+    color: green;
+    font-weight: bold;
 }
 
 .budget-entry {
@@ -162,5 +188,5 @@ ul[aria-label="transaction cards"] li {
 }
 
 #quote .loading:last-child {
-    color: green;
+    color: rgb(3, 177, 3);
 }
