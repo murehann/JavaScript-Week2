@@ -52,7 +52,22 @@ button:hover {
 }
 
 form {
-    display: none;
+    /* display: none; */
+    position: relative;
+    display: grid;
+    padding: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+    border: 1px solid black;
+
+}
+
+form p {
+    font-size: 13px;
+    color: red;
+    font-weight: bold;
+    grid-column: 1 / -1;
 }
 
 .is-open {
