@@ -133,8 +133,17 @@ form.addEventListener('submit', function(e) {
     data.id = crypto.randomUUID();
     transactions.push(data);
     localStorage.setItem('transactions', JSON.stringify(transactions));
+    
     renderTransactions(transactions, "transactions");
     renderBalances();
     
+    form.reset();
     toggleForm();
+})
+
+let searchEl = document.querySelector("#search");
+searchEl.addEventListener('input', function(e) {
+    let filteredTransactions = transactions.filter((transaction) => transaction.title.includes(e.target.value));
+
+    renderTransactions(filteredTransactions, 'transactions');
 })
