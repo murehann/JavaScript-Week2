@@ -141,9 +141,21 @@ form.addEventListener('submit', function(e) {
     toggleForm();
 })
 
-let searchEl = document.querySelector("#search");
-searchEl.addEventListener('input', function(e) {
-    let filteredTransactions = transactions.filter((transaction) => transaction.title.includes(e.target.value));
+function createDebouncedFunction(func, timeout) {
+    let timer;
+    return function (...params) {
+        clearTimeout(timer);
+        timer = setTimeout(() => func(...params), timeout)
+    }
+}
+
+function search(e) {
+    let filteredTransactions = transactions.filter((transaction) => transaction.title.toLowerCase().includes(e.target.value.toLowerCase()));
 
     renderTransactions(filteredTransactions, 'transactions');
-})
+}
+
+const debouncedSearch = createDebouncedFunction(search, 300)
+
+const searchEl = document.querySelector("#search");
+searchEl.addEventListener('input', debouncedSearch)
